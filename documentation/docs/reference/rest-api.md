@@ -36,12 +36,16 @@ curl -X POST http://localhost:8000/solve \
 
 ```json
 {
-  "solution": "assign(alice, day1, morning)...",
+  "solution": "alice=morning; bob=night",
   "asp_code": "% Facts\nnurse(alice)...",
-  "visualization_html": "<div>...</div>",
+  "visualization_html": null,
   "log": "Problem solved successfully."
 }
 ```
+
+`solution` is a string of `var=value` pairs joined with `; `. If the constraints
+cannot all be met, it is `"UNSATISFIABLE"`. `visualization_html` is reserved and
+currently always `null`.
 
 **Response (Needs More Info):**
 
@@ -73,6 +77,7 @@ curl -X POST http://localhost:8000/solve \
 |--------|-------------|
 | `400` | Invalid input or solver error |
 | `408` | Request timeout |
+| `422` | Request validation failed (for example, a description under 10 characters) |
 | `500` | Internal server error |
 | `503` | Service not ready (API key missing) |
 
@@ -131,14 +136,28 @@ Status code: `503` when not ready.
 
 ## Error Format
 
-All errors return JSON:
+Errors raised by `/solve` (400, 408 and 500) are wrapped in `detail`:
 
 ```json
 {
-  "error": "Description of what went wrong",
-  "log": "User-friendly message"
+  "detail": {
+    "error": "Description of what went wrong",
+    "log": "Error occurred while solving: Description of what went wrong"
+  }
 }
 ```
+
+The application-wide handlers for configuration errors (503) and unhandled
+exceptions (500) return a flat object with `type`:
+
+```json
+{
+  "error": "An unexpected error occurred",
+  "type": "InternalError"
+}
+```
+
+Validation errors (422) use FastAPI's format, where `detail` is a list.
 
 ## Rate Limits
 
