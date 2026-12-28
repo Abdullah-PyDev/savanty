@@ -122,8 +122,10 @@ curl http://localhost:8000/ready
 
 ```json
 {
-  "status": "not_ready",
-  "reason": "Neither OLLAMA_API_KEY nor OPENAI_API_KEY is configured"
+  "detail": {
+    "status": "not_ready",
+    "reason": "Neither OLLAMA_API_KEY nor OPENAI_API_KEY is configured"
+  }
 }
 ```
 

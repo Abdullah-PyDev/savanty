@@ -21,4 +21,9 @@ def test_health_and_ready(monkeypatch, keys, backend):
         monkeypatch.setenv(name, value)
 
     assert client.get("/health").json()["checks"]["llm_backend"] == backend
-    assert client.get("/ready").status_code == (200 if backend else 503)
+    ready = client.get("/ready")
+    assert ready.status_code == (200 if backend else 503)
+    if backend is None:
+        reason = ready.json()["detail"]["reason"]
+        assert "OLLAMA_API_KEY" in reason
+        assert "OPENAI_API_KEY" in reason
