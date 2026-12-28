@@ -95,7 +95,7 @@ curl http://localhost:8000/health
   "timestamp": "2024-01-15T10:30:00Z",
   "checks": {
     "api": "ok",
-    "openai_configured": true
+    "llm_backend": "openai"
   }
 }
 ```
@@ -123,7 +123,7 @@ curl http://localhost:8000/ready
 ```json
 {
   "status": "not_ready",
-  "reason": "OPENAI_API_KEY not configured"
+  "reason": "Neither OLLAMA_API_KEY nor OPENAI_API_KEY is configured"
 }
 ```
 
