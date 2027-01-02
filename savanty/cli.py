@@ -142,7 +142,10 @@ def create_app():
         if _llm_backend() is None:
             raise HTTPException(
                 status_code=503,
-                detail={"status": "not_ready", "reason": "Neither OLLAMA_API_KEY nor OPENAI_API_KEY is configured"},
+                detail={
+                    "status": "not_ready",
+                    "reason": "Neither OLLAMA_API_KEY nor OPENAI_API_KEY is configured",
+                },
             )
         return {"status": "ready"}
 
